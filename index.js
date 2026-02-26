@@ -36,7 +36,7 @@ const decreaseStats = () => {
         if (mort.hunger < 0) mort.hunger = 0;
         if (mort.energy < 0) mort.energy = 0;
 
-        // Reset warning flags if he is fed/rested
+        // Reset warning flags if he's fed/rested
         if (mort.hunger > 0) mort.hungerWarningSent = false;
         if (mort.energy > 0) mort.energyWarningSent = false;
 
@@ -173,11 +173,7 @@ client.on('messageCreate', async (message) => {
         message.channel.send("Yeah that was awkward...");
         const imageUrl = './images/MortAwkward.gif';
     
-        message.channel.send({ files: [imageUrl] }).then(() => {
-        console.log('Image sent successfully!');
-        }).catch(err => {
-        console.error('Error sending image:', err);
-        });
+        message.channel.send({ files: [imageUrl] }).catch(console.error);
     }
 
     if (content === '!mortscream') {
@@ -187,41 +183,24 @@ client.on('messageCreate', async (message) => {
     if(content === '!mortcompliment') {
         message.channel.send("You are as beautiful as King Julien's feet!")
         const imageUrl = "./images/MortWink.gif"
-        message.channel.send({ files: [imageUrl] }).then(() => {
-        console.log('Image sent successfully!');
-        }).catch(err => {
-        console.error('Error sending image:', err);
-        });
+        message.channel.send({ files: [imageUrl] }).catch(console.error);
     }
 
     if(content === '!mortcrashout') {
         const imageUrl = "./images/MortCrashout.gif"
-        message.channel.send({ files: [imageUrl] }).then(() => {
-        console.log('Image sent successfully!');
-        }).catch(err => {
-        console.error('Error sending image:', err);
-        });
+        message.channel.send({ files: [imageUrl] }).catch(console.error);
     } else if(message.content.toLowerCase().includes('crashout')){
         message.channel.send("Same twin")
         const imageUrl = "./images/MortCrashout.gif"
-        message.channel.send({ files: [imageUrl] }).then(() => {
-        console.log('Image sent successfully!');
-        }).catch(err => {
-        console.error('Error sending image:', err);
-        });
+        message.channel.send({ files: [imageUrl] }).catch(console.error);
     }
 
     if(content.includes("king julien") || content.includes("king julian")) { //regex to include both julien and julian variants
-        //.test is to check if matches string
         console.log('triggered julien');
         message.reply('Did someone say King Julian?? All hail King Julien!');
         const imageUrl = './images/MortPink.gif';
         console.log('King Julien test triggered with message:', message.content);
-        message.channel.send({ files: [imageUrl] }).then(() => {
-        console.log('Image sent successfully!');
-        }).catch(err => {
-        console.error('Error sending image:', err);
-        });
+        message.channel.send({ files: [imageUrl] }).catch(console.error);
     }
 
     if (content.startsWith('!mortslap')) {
