@@ -10,7 +10,7 @@ const client = new Client({
     ]
 });
 
-const token = process.env.DISCORD_TOKEN;
+const token = process.env.MORT_TOKEN;
 const TARGET_CHANNEL_ID = '1472046293504360510';
 
 let mort = {
