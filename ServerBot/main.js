@@ -9,34 +9,28 @@ const client = new Client({
     ],
     partials: [Partials.Message, Partials.Channel]
 });
-
 const TARGET_USER_ID = "user id here";
-const SLEEP_MS = 1100; // Slightly over 1s to stay safely under the delete limit
+const SLEEP_MS = 1100;
 const FILER_TOKEN = process.env.FILER_TOKEN;
 
 const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
 client.on("messageCreate", async (message) => {
     if (!message.content.startsWith("!purgeUser")) return;
-    
-    if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) {
-        return console.log("Need to be administrator");
-    }
+    if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) return console.log("Need to be administrator");
 
     console.log(`Starting Deep Purge for User: ${TARGET_USER_ID}`);
     const channels = await message.guild.channels.fetch();
+    const textChannels = Array.from(channels.values()).filter(c => c.isTextBased() && !c.isThread())
 
-    for (const [channelId, channel] of channels) {
-        if (!channel.isTextBased() || channel.isThread()) continue;
-
+    for(const channel of textChannels) {
         console.log(`>Entering Channel: #${channel.name}`);
         let lastMessageId = null;
         let totalDeletedInChannel = 0;
 
         while (true) {
             try {
-                //100 messages at a time
-                const options = { limit: 100 };
+                const options = { limit: 100 }; //rate limit
                 if (lastMessageId) options.before = lastMessageId;
 
                 const messages = await channel.messages.fetch(options);
@@ -49,34 +43,33 @@ client.on("messageCreate", async (message) => {
                 console.log(`Scanning #${channel.name} around date: ${batchDate}`);
 
                 const userMessages = messages.filter(m => m.author.id === TARGET_USER_ID);
+                if (userMessages.size > 0) {
 
-                for (const msg of userMessages.values()) {
-                    try {
-                        await msg.delete();
+                    const fourteenDaysAgo = Date.now() - 14 * 24 * 60 * 60 * 1000
+                    const recentMessages = userMessages.filter(m => m.createdTimestamp > fourteenDaysAgo)
+                    const oldMessages = userMessages.filter(m => m.createdTimestamp <= fourteenDaysAgo)
+
+                    if(recentMessages.size > 0) {
+                        await channel.bulkDelete(recentMessages, true).catch("Bulk error: ", e.message)
+                        totalDeletedInChannel += recentMessages.size
+                        console.log(`Bulk deleted ${recentMessages.size} messages in ${channel.name}`)
+                    }
+                    for (const msg of oldMessages.values()) {
+                        await msg.delete().catch(e => console.error("Single delete error: ", e.message))
                         totalDeletedInChannel++;
-                        console.log(`[DELETE] #${channel.name} | Total: ${totalDeletedInChannel} | ID: ${msg.id}`);
-                        
-                        //sleep to prevent rate limit
+                        console.log(`[DELETE] #${channel.name} | Total: ${totalDeletedInChannel} | ID: ${msg.id}`);      
                         await sleep(SLEEP_MS);
-                    } catch (e) {
-                        if (e.code === 429) {
-                            console.log("RATE LIMITED. Sleeping for 5 seconds...");
-                            await sleep(5000);
-                        } else {
-                            console.error("Delete error:", e.message);
-                        }
                     }
                 }
+                await sleep(200)
             } catch (err) {
-                console.error(`Fetch error in #${channel.name}:`, err.message);
-                // Wait instead of giving up on channel
-                await sleep(5000); 
-                continue;
+                console.error(`Error in #${channel.name}:`, err.message);
+                break;
             }
         }
         console.log(`Finished #${channel.name}. Total deleted: ${totalDeletedInChannel}`);
     }
-    console.log("FULL SERVER PURGE COMPLETE");
+    console.log("FULL SERVER PURGE FOR USER COMPLETE");
 });
 
 client.login(FILER_TOKEN);
