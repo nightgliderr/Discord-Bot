@@ -11,7 +11,7 @@ const client = new Client({
 });
 
 const token = process.env.MORT_TOKEN;
-const TARGET_CHANNEL_ID = '1472046293504360510';
+const TARGET_CHANNEL_ID = 'channel_id_here';
 
 let mort = {
     hunger: 100,
