@@ -1,0 +1,102 @@
+# ServerBot
+
+A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. ServerBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.
+
+## Features
+
+* **Deep Server Purging:** Scans all accessible text channels in a guild to remove history from a targeted user.
+* **Parallel Channel Processing:** Processes multiple channels concurrently (default: 3) to dramatically reduce execution time.
+* **Dynamic Targeting:** Automatically detects the target user via an `@mention` in the command.
+* **Smart Rate-Limit Management:** Automatically switches between `bulkDelete` (for messages under 14 days old) and rapid-fire parallelized single deletions (for messages over 14 days old), complete with anti-abuse pausing buffers.
+* **Permission Safeguards:** Restricts execution exclusively to Server Administrators and automatically skips channels where the bot lacks proper reading/managing access.
+
+## Repository Structure
+```text
+DiscordBots/ (Root)
+├── .gitignore
+├── MortBot/
+└── ServerBot/
+    ├── main.js
+    ├── package.json
+    ├── .env.example
+    └── README.md
+
+```
+
+## Setup and Installation
+
+### 1. Prerequisites
+
+Ensure you have [Node.js](https://nodejs.org/) (v16.11.0 or higher) installed on your system.
+
+### 2. Install Dependencies
+
+Navigate into the ServerBot directory and install the required npm packages:
+
+```bash
+cd ServerBot
+npm install
+
+```
+
+### 3. Environment Configuration
+
+Create a `.env` file inside the ServerBot directory based on the provided `.env.example`:
+
+```text
+FILER_TOKEN=your_discord_bot_token_here
+
+```
+
+## Discord Bot Token and Permissions
+
+To function correctly, your bot application must be configured with specific intents and permissions in the Discord Developer Portal:
+
+### Privileged Gateway Intents
+
+You must enable the following toggles under the Bot tab:
+
+* **Presence Intent**
+* **Server Members Intent**
+* **Message Content Intent**
+
+### Required OAuth2 Bot Permissions
+
+When inviting the bot to your server, it requires an Invite Link generated with the following permissions:
+
+* `View Channels`
+* `Read Message History`
+* `Manage Messages`
+
+## Usage
+
+Start the bot locally or on your server environment by running:
+
+```bash
+npm start
+
+```
+
+### Command Execution
+
+To run a deep purge across the server, an Administrator must type the following command in any text channel:
+
+```text
+!purgeUser @username
+
+```
+
+### System Logs
+
+The console will display real-time progress as it concurrently fetches histories and executes batches:
+
+```text
+Starting Deep Purge for User: xxxxxxxxxx
+> Entering Channel: #general
+> Entering Channel: #lounge
+Scanning #general around date: Mon Jun 08 2026
+Bulk deleted 14 messages in #general
+[DELETE] #lounge | Total: 1 | ID: xxxxxxxx
+Finished #general. Total deleted: 14
+
+```
