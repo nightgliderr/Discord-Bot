@@ -1,0 +1,85 @@
+# DiscordBots Multi-Bot Workspace
+
+This repository contains separate, specialized Discord bot applications managed as sub-projects within a single unified workspace.
+
+## Repository Layout
+
+```text
+DiscordBots/ (Root Directory)
+├── .gitignore          (Global ignore rules for credentials and node_modules)
+├── .env.example        (Template for global or cross-bot environment variables)
+├── README.md           (This workspace overview file)
+├── MortBot/            (Virtual pet simulator application)
+└── ServerBot/          (High-performance parallelized server moderation utility)
+
+```
+
+## Contained Applications
+
+### MortBot
+
+An interactive virtual pet simulator based on Mort. This application features a real-time state engine tracking physical statistics alongside dynamic messaging and automated background events.
+
+### ServerBot
+
+A high-performance moderation utility focused on server administration. Its core feature is a deep, parallelized server-wide message purge designed to target specific users and clean up message histories while bypassing Discord's 14-day bulk-deletion restriction.
+
+## System Commands
+
+### MortBot Command Registry
+
+* `!mortinfo` - Displays the core command indexing list.
+* see README in MortBot folder for more details
+
+### ServerBot Command Registry
+
+* `!purgeUser @username` - Deep scans text channels concurrently to execute combined bulk and single deletions on target histories.
+
+## Getting Started
+
+Because each bot functions as an isolated Node.js application, configurations and dependencies are handled independently inside their respective directories.
+
+### 1. Requirements
+
+* Node.js (v16.11.0 or higher) installed globally.
+* NPM (comes packaged with Node.js).
+
+### 2. General Setup Flow
+
+To run any bot contained in this workspace, follow the standard localized lifecycle:
+
+1. Change into the target application directory:
+```bash
+cd MortBot
+
+```
+
+
+2. Install the necessary localized node modules:
+```bash
+npm install
+
+```
+
+
+3. Establish environment secrets by copying the configuration blueprint:
+```bash
+cp .env.example .env
+
+```
+
+
+4. Populate the freshly generated `.env` file with your specific Discord Developer Portal bot tokens. For MortBot, configure `MORT_TOKEN`. For ServerBot, configure `FILER_TOKEN`.
+5. Launch the application:
+```bash
+npm start
+
+```
+
+
+
+## Security Best Practices
+
+The root directory contains a global `.gitignore` file designed to protect the repository from accidental data leaks.
+
+Always ensure that `.env` files and `node_modules/` directories remain untracked. Never commit live production tokens, client secrets, or private configurations to GitHub. If a token is leaked, rotate the credential immediately via the Discord Developer Portal.
