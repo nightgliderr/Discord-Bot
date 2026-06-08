@@ -2,7 +2,7 @@
 Mort Discord Bot is a character-driven social and entertainment Discord bot built with Node.js and discord.js. Inspired by the character Mort from Madagascar, the bot focuses on personality, interaction, and lightweight game-style mechanics rather than moderation.    
 Mort maintains internal hunger and energy stats that decay over time, reacts to user commands and keywords, and becomes temporarily unresponsive if neglected. 
 
-Features
+## Features
 Stateful Character System  
 - Hunger and energy start at 100%.  
 - Stats decrease automatically at fixed intervals.  
@@ -11,7 +11,7 @@ Stateful Character System
 - !feedmort restores hunger.  
 - !napmort restores energy after a timed delay.  
   
-Commands  
+## Commands  
 - !mortinfo – Lists all available commands  
 - !mortstatus – Displays hunger, energy, and current state  
 - !feedmort [item] – Feeds Mort and restores hunger  
@@ -23,13 +23,13 @@ Commands
 - !quote – Returns a random Mort quote  
 - !mortcompliment – Sends a compliment  
   
-Passive Message Triggers  
+## Passive Message Triggers  
 - Responds when users mention “King Julien”  
 - Responds to certain keywords  
 - Limits interaction when fully depleted
 - Random events every 30 minutes
   
-Technical Overview  
+## Technical Overview  
 - Node.js runtime  
 - discord.js for Discord API interaction  
 - dotenv for secure environment variable management  
@@ -49,18 +49,15 @@ let mort = {
 
 A recurring interval reduces hunger and energy over time. Flag variables prevent repeated warning spam. When both stats reach zero, Mort restricts most commands until revived.  
 
-Installation  
-1. Clone the repository  
-  git clone https://github.com/yourusername/mort-discord-bot.git
-  cd mort-discord-bot
+## Installation  
 
-2. Install dependencies
+1. Install dependencies
   npm install
 
-3. Create a .env file
+2. Create a .env file
   DISCORD_TOKEN=your_bot_token_here
 
-4. Run the bot
+3. Run the bot
   node index.js
 
 Project Structure  
