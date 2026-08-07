@@ -10,7 +10,7 @@ DiscordBots/ (Root Directory)
 ├── .env.example        (Template for global or cross-bot environment variables)
 ├── README.md           (This workspace overview file)
 ├── MortBot/            (Virtual pet simulator application)
-└── ServerBot/          (High-performance parallelized server moderation utility)
+└── GarbageBot/          (High-performance parallelized server moderation utility)
 
 ```
 
@@ -20,7 +20,7 @@ DiscordBots/ (Root Directory)
 
 An interactive virtual pet simulator based on Mort. This application features a real-time state engine tracking physical statistics alongside dynamic messaging and automated background events.
 
-### ServerBot
+### GarbageBot
 
 A high-performance moderation utility focused on server administration. Its core feature is a deep, parallelized server-wide message purge designed to target specific users and clean up message histories while bypassing Discord's 14-day bulk-deletion restriction.
 
@@ -31,7 +31,7 @@ A high-performance moderation utility focused on server administration. Its core
 * `!mortinfo` - Displays the core command indexing list.
 * see README in MortBot folder for more details
 
-### ServerBot Command Registry
+### GarbageBot Command Registry
 
 * `!purgeUser @username` - Deep scans text channels concurrently to execute combined bulk and single deletions on target histories.
 
@@ -69,7 +69,7 @@ cp .env.example .env
 ```
 
 
-4. Populate the freshly generated `.env` file with your specific Discord Developer Portal bot tokens. For MortBot, configure `MORT_TOKEN`. For ServerBot, configure `FILER_TOKEN`.
+4. Populate the freshly generated `.env` file with your specific Discord Developer Portal bot tokens. For MortBot, configure `MORT_TOKEN`. For GarbageBot, configure `BOT_TOKEN`.
 5. Launch the application:
 ```bash
 npm start

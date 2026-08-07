@@ -10,7 +10,7 @@ const client = new Client({
     partials: [Partials.Message, Partials.Channel]
 });
 const SLEEP_MS = 1100;
-const FILER_TOKEN = process.env.FILER_TOKEN;
+const BOT_TOKEN = process.env.BOT_TOKEN;
 const CONCURRENT_CHANNELS = 3
 
 const sleep = (ms) => new Promise(res => setTimeout(res, ms));
@@ -112,4 +112,4 @@ async function purgeChannel(channel, targetUserId){
     console.log(`Finished #${channel.name}. Total deleted: ${totalDeletedInChannel}`);
 }
 
-client.login(FILER_TOKEN);
+client.login(BOT_TOKEN);

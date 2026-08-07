@@ -1,4 +1,4 @@
-# ServerBot
+# GarbageBot
 
 A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. ServerBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.
 
@@ -15,7 +15,7 @@ A high-performance, parallelized Discord moderation utility bot built with `disc
 DiscordBots/ (Root)
 ├── .gitignore
 ├── MortBot/
-└── ServerBot/
+└── GarbageBot/
     ├── main.js
     ├── package.json
     ├── .env.example
@@ -31,20 +31,20 @@ Ensure you have [Node.js](https://nodejs.org/) (v16.11.0 or higher) installed on
 
 ### 2. Install Dependencies
 
-Navigate into the ServerBot directory and install the required npm packages:
+Navigate into the GarbageBot directory and install the required npm packages:
 
 ```bash
-cd ServerBot
+cd GarbageBot
 npm install
 
 ```
 
 ### 3. Environment Configuration
 
-Create a `.env` file inside the ServerBot directory based on the provided `.env.example`:
+Create a `.env` file inside the GarbageBot directory based on the provided `.env.example`:
 
 ```text
-FILER_TOKEN=your_discord_bot_token_here
+BOT_TOKEN=your_discord_bot_token_here
 
 ```
 
