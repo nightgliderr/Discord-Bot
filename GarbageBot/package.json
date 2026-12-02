@@ -1,7 +1,7 @@
 {
   "name": "serverbot",
   "version": "1.0.0",
-  "description": "",
+  "description": "A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. GarbageBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.",
   "main": "main.js",
   "scripts": {
     "start": "node main.js"
@@ -11,7 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "discord.js": "^14.26.4",
+    "discord.js": "^14.28.1",
     "dotenv": "^17.4.2"
   }
 }

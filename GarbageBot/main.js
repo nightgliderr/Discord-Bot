@@ -113,3 +113,7 @@ async function purgeChannel(channel, targetUserId){
 }
 
 client.login(BOT_TOKEN);
+
+process.on('unhandledRejection', (error) => {
+    console.error('Unhandled promise rejection:', error);
+});

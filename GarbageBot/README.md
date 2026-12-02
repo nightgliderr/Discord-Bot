@@ -1,6 +1,6 @@
 # GarbageBot
 
-A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. ServerBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.
+A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. GarbageBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.
 
 ## Features
 
