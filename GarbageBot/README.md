@@ -1,6 +1,8 @@
-# GarbageBot
+# GarbageBot <kbd>🟢 ACTIVE (24/7)</kbd>
 
 A high-performance, parallelized Discord moderation utility bot built with `discord.js` v14. GarbageBot is designed to execute deep, server-wide message purges targeting specific users, efficiently bypassing the standard Discord 14-day bulk-delete limitation.
+
+> **Deployment Status:** Currently hosted and running 24/7 via **Discloud**.
 
 ## Features
 
@@ -54,7 +56,7 @@ To function correctly, your bot application must be configured with specific int
 
 ### Privileged Gateway Intents
 
-You must enable the following toggles under the Bot tab:
+You must enable the following toggles under the **Bot** tab:
 
 * **Presence Intent**
 * **Server Members Intent**
@@ -68,21 +70,20 @@ When inviting the bot to your server, it requires an Invite Link generated with 
 * `Read Message History`
 * `Manage Messages`
 
-## Usage
-
-Start the bot locally or on your server environment by running:
-
-```bash
-npm start
-
-```
-
 ### Command Execution
 
-To run a deep purge across the server, an Administrator must type the following command in any text channel:
+With the bot active in your server, a **Server Administrator** can trigger a full purge in any text channel by running:
 
 ```text
 !purgeUser @username
+```
+
+## Local startup (Optional)
+
+If self-hosting locally rather than using the active Discloud deployment,
+
+```bash
+npm start
 
 ```
 
