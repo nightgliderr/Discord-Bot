@@ -2,6 +2,13 @@
 
 This repository contains separate, specialized Discord bot applications managed as sub-projects within a single unified workspace.
 
+## Deployment Status
+
+| Bot | Status | Hosting | Primary Role |
+| :--- | :--- | :--- | :--- |
+| **GarbageBot** | ![Active](https://shields.io) | Discloud | Server moderation & deep message purging |
+| **MortBot** | ![Inactive](https://shields.io) | Local Only | Virtual pet simulator |
+
 ## Repository Layout
 
 ```text
@@ -16,24 +23,25 @@ DiscordBots/ (Root Directory)
 
 ## Contained Applications
 
+### GarbageBot
+![GarbageBot Status](https://shields.io)
+
+A high-performance moderation utility focused on server administration. Its core feature is a deep, parallelized server-wide message purge designed to target specific users and clean up message histories while bypassing Discord's 14-day bulk-deletion restriction.
+
 ### MortBot
 
 An interactive virtual pet simulator based on Mort. This application features a real-time state engine tracking physical statistics alongside dynamic messaging and automated background events.
 
-### GarbageBot
-
-A high-performance moderation utility focused on server administration. Its core feature is a deep, parallelized server-wide message purge designed to target specific users and clean up message histories while bypassing Discord's 14-day bulk-deletion restriction.
-
 ## System Commands
+
+### GarbageBot Command Registry
+
+* `!purgeUser @username` - Deep scans text channels concurrently to execute combined bulk and single deletions on target histories.
 
 ### MortBot Command Registry
 
 * `!mortinfo` - Displays the core command indexing list.
 * see README in MortBot folder for more details
-
-### GarbageBot Command Registry
-
-* `!purgeUser @username` - Deep scans text channels concurrently to execute combined bulk and single deletions on target histories.
 
 ## Getting Started
 
@@ -50,7 +58,7 @@ To run any bot contained in this workspace, follow the standard localized lifecy
 
 1. Change into the target application directory:
 ```bash
-cd MortBot
+cd GarbageBot
 
 ```
 
