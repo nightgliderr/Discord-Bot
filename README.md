@@ -6,8 +6,8 @@ This repository contains separate, specialized Discord bot applications managed 
 
 | Bot | Status | Hosting | Primary Role |
 | :--- | :--- | :--- | :--- |
-| **GarbageBot** | ![Active](https://shields.io) | Discloud | Server moderation & deep message purging |
-| **MortBot** | ![Inactive](https://shields.io) | Local Only | Virtual pet simulator |
+| **GarbageBot** | <kbd>🟢 ACTIVE (24/7)</kbd> | Discloud | Server moderation & deep message purging |
+| **MortBot** | <kbd>⚫ INACTIVE</kbd> | Local Only | Virtual pet simulator |
 
 ## Repository Layout
 
@@ -23,14 +23,16 @@ DiscordBots/ (Root Directory)
 
 ## Contained Applications
 
-### GarbageBot
-![GarbageBot Status](https://shields.io)
+### GarbageBot <kbd>🟢 ACTIVE (24/7)</kbd>
 
 A high-performance moderation utility focused on server administration. Its core feature is a deep, parallelized server-wide message purge designed to target specific users and clean up message histories while bypassing Discord's 14-day bulk-deletion restriction.
+
+* **Documentation:** See [`GarbageBot/README.md`](./GarbageBot/README.md) for commands, required permissions, and setup details.
 
 ### MortBot
 
 An interactive virtual pet simulator based on Mort. This application features a real-time state engine tracking physical statistics alongside dynamic messaging and automated background events.
+* **Documentation:** See [`MortBot/README.md`](./MortBot/README.md) for commands, mechanics, and setup details.
 
 ## System Commands
 
@@ -56,35 +58,26 @@ Because each bot functions as an isolated Node.js application, configurations an
 
 To run any bot contained in this workspace, follow the standard localized lifecycle:
 
-1. Change into the target application directory:
+1. **Prerequisites:** Ensure [Node.js](https://nodejs.org) (v16.11.0 or higher) and NPM are installed.
+2. **Change into the target application directory:**
 ```bash
-cd GarbageBot
+cd <BotDirectory>
 
 ```
 
 
-2. Install the necessary localized node modules:
+3. **Install the necessary localized node modules:**
 ```bash
 npm install
 
 ```
-
-
-3. Establish environment secrets by copying the configuration blueprint:
-```bash
-cp .env.example .env
-
+4. **Configure environment variables:** Copy `.env.example` to `.env` and fill in the required credentials listed in that bot's individual `README.md`.
+  
+5. **Run the bot:**
+   ```bash
+   npm start
+   ```
 ```
-
-
-4. Populate the freshly generated `.env` file with your specific Discord Developer Portal bot tokens. For MortBot, configure `MORT_TOKEN`. For GarbageBot, configure `BOT_TOKEN`.
-5. Launch the application:
-```bash
-npm start
-
-```
-
-
 
 ## Security Best Practices
 
